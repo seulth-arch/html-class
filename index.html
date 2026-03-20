@@ -178,7 +178,7 @@
           document.getElementById("timeleft").innerText = finalleft;
         } else if (eng_s <= timel && timel <= eng_e) {
           //영어
-          left = 14*60*60+20*60 - timel;
+          left = eng_e - timel;
           leminute = Math.floor(left / 60);
           lesecond = left % 60;
           if(lesecond < 10){
@@ -190,7 +190,7 @@
           document.getElementById("timeleft").innerText = finalleft;
         } else if (Khs_s <= timel && timel <=Khs_e ) {
           //한국사
-          left = 15*60*60+20*60 - timel;
+          left = Khs_e - timel;
           leminute = Math.floor(left / 60);
           lesecond = left % 60;
           if(lesecond < 10){
@@ -202,7 +202,7 @@
           document.getElementById("timeleft").innerText = finalleft;
         } else if (stu1_s <= timel && timel <= stu1_e) {
           //탐구1
-          left = 16*60*60+5*60 - timel;
+          left = stu1_e - timel;
           leminute = Math.floor(left / 60);
           lesecond = left % 60;
           if(lesecond < 10){
@@ -214,7 +214,7 @@
           document.getElementById("timeleft").innerText = finalleft;
         } else if (stu2_s <= timel && timel <=stu2_e) {
           //탐구2
-          left =16*60*60+37*60 - timel;
+          left =stu2_e - timel;
           leminute = Math.floor(left / 60);
           lesecond = left % 60;
           if(lesecond < 10){
