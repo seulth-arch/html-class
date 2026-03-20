@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>모의고사 시간표</title>
+    <style>
+      input:focus{
+        outline: none;
+      }
+      input {
+        border: none;ㅇ
+        border-bottom: 0.3vh solid white;
+        width: 200px;
+        height: 50px;
+        font-size: 50px;
+        background-color: transparent;
+        color: white;
+
+      }
+      .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+        height: 100vh;
+      }
+      .box1 {
+        grid-column-start: 1;
+        grid-column-end: 6;
+        text-align: center;
+      }
+      .box2 {
+        grid-column-start: 6;
+        grid-column-end: 9;
+      }
+      .box3 {
+        grid-row-start: 2;
+        grid-column-start: 1;
+        grid-column-end: 4;
+      }
+      .box4 {
+        grid-column-start: 4;
+        grid-column-end: 9;
+      }
+    </style>
+  </head>
+  <body style="background-color: #193b16">
+    <div class="container">
+      <div class="item box1"><span id="clock" style="color: rgb(255, 255, 255); font-size: 13vw"></span>
+    </div>
+      <div class="item box2" style="line-height: 0%">
+        <p style="font-size:3.9vw; color: rgb(255, 255, 255)">&nbsp;&nbsp;남은시간</p>
+        <p id="timeleft" style="color: rgb(255, 255, 255); font-size: 8vw">&nbsp;</p>
+      </div>
+    <div class="item box3" style="color: rgb(255, 255, 255)">
+      <form>
+        <p line-height:50%; style="font-size: 3.5vw; color: rgb(255, 255, 255)">&nbsp;학교 코드:16516<br /></p>
+        <li style="font-size: 3vw; background-color: transparent;">
+          <label for="학년" style="font-size: 3vw">학년:</label>
+          <select id="학년" onchange="grade()" selected style="font-size: 3vw">
+            <option value="1" style="font-size: 3vw">1학년</option>
+            <option value="2" style="font-size: 3vw">2학년</option>
+            <option value="3" style="font-size: 3vw">3학년</option>
+          </select>
+        </li>
+        <li style="font-size: 3vw">재적: <input id="p" placeholder="숫자입력" type="text" style="width: 9vw; height: 3vw" /></li>
+        <li style="font-size: 3vw">응시: <input id="t" placeholder="숫자입력" onkeyup="number()" type="text" style="width: 9vw; height: 3vw" /></li>
+        <li style="font-size: 3vw">결시: <h id="s"> </h></li>
+        <li style="font-size: 3vw">결시번호: <input id="k" placeholder="결시번호 입력" type="text" style="width: 15vw; height: 3vw" /></h></li>
+      </form>
+    </div>
+    <div class="item box4">
+    <p id="time" style="color: rgb(255, 255, 255); font-size: 3.3vw; vertical-align: top">1 교시 국어&nbsp &nbsp &nbsp &nbsp08:30 ~ 09:50 <br />2 교시 수학&nbsp &nbsp &nbsp &nbsp10:10 ~ 11:50 <br />3 교시 영어&nbsp &nbsp &nbsp &nbsp13:10 ~ 14:20 <br />4 교시 한국사&nbsp &nbsp  14:50 ~ 15:20 <br />5 교시 사회 &nbsp &nbsp &nbsp 15:35 ~ 16:15 <br />6 교시 과학 &nbsp &nbsp &nbsp 16:30 ~ 17:10</p>
+
+
+    </div>
+    <script>
+      function number() {
+        var people = document.getElementById("p").value;
+        var test = document.getElementById("t").value;
+        document.getElementById("s").innerHTML = people - test;
+      }
+
+      function grade() {
+        var city = document.getElementById(학년);
+        var value = 학년.options[학년.selectedIndex].value;
+
+        if (value == 3 ) {
+          document.getElementById("time").innerHTML = "1 교시 국어&nbsp &nbsp &nbsp &nbsp08:40 ~ 10:00 <br>2 교시 수학&nbsp &nbsp &nbsp &nbsp10:30 ~ 12:10 <br>3 교시 영어&nbsp &nbsp &nbsp &nbsp13:10 ~ 14:20 <br>4 교시 한국사 &nbsp  &nbsp14:50 ~ 15:20 <br>5 교시 탐구1 &nbsp &nbsp 15:35 ~ 16:05<br>6 교시 탐구2 &nbsp &nbsp 16:07 ~ 16:37";
+        } else{
+          document.getElementById("time").innerHTML = "1 교시 국어&nbsp &nbsp &nbsp &nbsp08:30 ~ 09:50 <br>2 교시 수학&nbsp &nbsp &nbsp &nbsp10:10 ~ 11:50  <br>3 교시 영어&nbsp &nbsp &nbsp &nbsp13:10 ~ 14:20 <br>4 교시 한국사 &nbsp  &nbsp14:50 ~ 15:20 <br>5 교시 사회 &nbsp &nbsp &nbsp 15:35 ~ 16:15<br>6 교시 과학 &nbsp &nbsp &nbsp 16:30 ~ 17:10";
+        }
+      }
+      function currentTime() {
+        const date = new Date();
+        let hh = date.getHours();
+        let mm = date.getMinutes();
+        let ss = date.getSeconds();
+
+        hh = hh < 10 ? "0" + hh : hh;
+        mm = mm < 10 ? "0" + mm : mm;
+        ss = ss < 10 ? "0" + ss : ss;
+
+        const time = hh + ":" + mm + ":" + ss;
+
+        document.getElementById("clock").innerText = time;
+      }
+
+      function remaindTime() {
+        var now = new Date(); // 현재 날짜 및 시간
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var seconds = now.getSeconds();
+        var timel = 3600 * hours + 60 * minutes + seconds;
+        var left;
+        var leminute;
+        var lesecond;
+        var finalleft;
+
+        var value = 학년.options[학년.selectedIndex].value;
+        var kor_s;
+        var kor_e;
+        var math_s;
+        var math_e;
+        var eng_s=13*60*60+10*60;
+        var eng_e=14*60*60+20*60;
+        var Khs_s=14*60*60+50*60;
+        var Khs_e=15*60*60+20*60;
+        var stu1_e;
+        var stu1_s;
+        var stu1_e;
+        var stu2_s;
+        var stu2_e;
+        if (value == 3 ) {
+          kor_s=8*60*60+40*60;
+          kor_e=10*60*60+0*60;
+          math_s=10*60*60+30*60;
+          math_e=12*60*60+10*60;
+          stu1_s=15*60*60+35*60;
+          stu1_e=16*60*60+5*60;
+          stu2_s=16*60*60+7*60;
+          stu2_e=16*60*60+37*60;
+        } else{
+          kor_s=8*60*60+30*60;
+          kor_e=9*60*60+50*60;
+          math_s=10*60*60+10*60;
+          math_e=11*60*60+50*60;
+          stu1_s=15*60*60+35*60;
+          stu1_e=16*60*60+15*60;
+          stu2_s=16*60*60+30*60;
+          stu2_e=17*60*60+10*60;
+        }
+
+
+        if (kor_s <= timel && timel <=kor_e) {
+          //국어
+          left = kor_e - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft;
+        } else if (math_s <= timel && timel <= math_e) {
+          //수학
+          left = math_e - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft;
+        } else if (eng_s <= timel && timel <= eng_e) {
+          //영어
+          left = 14*60*60+20*60 - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft;
+        } else if (Khs_s <= timel && timel <=Khs_e ) {
+          //한국사
+          left = 15*60*60+20*60 - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft;
+        } else if (stu1_s <= timel && timel <= stu1_e) {
+          //탐구1
+          left = 16*60*60+5*60 - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft;
+        } else if (stu2_s <= timel && timel <=stu2_e) {
+          //탐구2
+          left =16*60*60+37*60 - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft
+        }
+        else if ( timel <= 3600) {
+          //탐구2
+          left = 3600 - timel;
+          leminute = Math.floor(left / 60);
+          lesecond = left % 60;
+          if(lesecond < 10){
+            finalleft = leminute + ":0" + lesecond;
+          }
+          else{
+            finalleft = leminute + ":" + lesecond;
+          };
+          document.getElementById("timeleft").innerText = finalleft;
+        } else {
+          document.getElementById("timeleft").innerText = "";
+        }
+      }
+      currentTime();
+      setInterval(currentTime, 100);
+      remaindTime();
+      setInterval(remaindTime, 100);
+    </script>
+  </body>
+</html>
